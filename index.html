@@ -99,6 +99,20 @@ padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
 background:var(--caramel);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
 .card .sub{color:var(--ink2);font-size:14px;margin:6px 0 16px}
 
+/* ---------- install guide (first tab) ---------- */
+.install-guide{padding:18px 22px}
+.install-guide summary{cursor:pointer;font-size:19px;font-weight:900;display:flex;align-items:center;gap:10px;list-style:none}
+.install-guide summary::-webkit-details-marker{display:none}
+.install-guide summary .chev{margin-left:auto;color:var(--ink2);font-size:14px;transition:transform .2s}
+.install-guide[open] summary .chev{transform:rotate(180deg)}
+.install-guide .ig-body{margin-top:12px;color:var(--ink2);font-size:15px;line-height:1.7}
+.install-guide .ig-body p{margin:0 0 10px}
+.install-guide .ig-body ol{margin:0 0 12px;padding-left:22px}
+.install-guide .ig-body li{margin:4px 0}
+.install-guide .ig-url{word-break:break-all;font-weight:700;color:var(--caramel-d)}
+.install-guide .ig-actions{display:flex;justify-content:flex-end;margin-top:6px}
+.install-guide .ig-close{min-height:44px;font-size:15px}
+
 /* ---------- form ---------- */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:480px){.grid2{grid-template-columns:1fr 1fr;gap:10px}}
@@ -494,6 +508,28 @@ details.guide .gbody{display:block}
 </nav>
 
 <div class="tab-panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan">
+<details class="card install-guide" id="install-guide" open>
+<summary><span class="badge">★</span>先加入主畫面，像 App 一樣用<span class="chev">▾</span></summary>
+<div class="ig-body">
+<p>加入主畫面後會有自己的圖示、全螢幕開啟，條碼即時掃描也能用。資料存在這台裝置裡，之後請固定用主畫面圖示開啟，紀錄才不會分開。</p>
+<p><b>iPhone（Safari）</b></p>
+<ol>
+<li>用 Safari 開 <span class="ig-url">https://chjay907.github.io/diet-pwa/</span></li>
+<li>點下方（或上方）的<b>分享按鈕</b></li>
+<li>往下滑點<b>「加入主畫面」</b></li>
+<li>點右上角<b>「加入」</b>，回到主畫面點新圖示開啟</li>
+</ol>
+<p><b>Android（Chrome）</b></p>
+<ol>
+<li>用 Chrome 開上面的網址</li>
+<li>點右上角<b>「⋮」選單</b></li>
+<li>點<b>「安裝應用程式」</b>或<b>「加入主畫面」</b>，確認後點主畫面圖示開啟</li>
+</ol>
+<p>詳細說明見第四分頁「功能說明」第 17 項。</p>
+<div class="ig-actions"><button class="btn ghost ig-close" id="install-guide-close" type="button">知道了，不再顯示</button></div>
+</div>
+</details>
+
 <header class="hero">
 <div class="hero-text">
 <h1>減肥飲食控制計劃<br><span class="hl">量身訂做版</span></h1>
@@ -4076,6 +4112,25 @@ if(btn){
   });
 }
 refresh();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var box=document.getElementById("install-guide");
+if(!box) return;
+var KEY="diet-install-guide-hidden-v1";
+var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+var hidden=false;
+try{ hidden=localStorage.getItem(KEY)==="1"; }catch(e){}
+if(standalone||hidden){ box.hidden=true; return; }
+var btn=document.getElementById("install-guide-close");
+if(btn){
+  btn.addEventListener("click",function(){
+    try{ localStorage.setItem(KEY,"1"); }catch(e){}
+    box.hidden=true;
+  });
+}
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
