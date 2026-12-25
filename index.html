@@ -495,6 +495,62 @@ body{background:#fff}
 details.guide .gbody{display:block}
 .tab-panel[hidden]{display:block}
 }
+
+/* ===== 主題 v2：清新活力（參考 Yazio / Lose It / Apple 健康視覺語言） ===== */
+:root{
+--bg:#f4f7f4; --bg2:#eaf2ec; --card:#ffffff; --card2:#eef5f0;
+--ink:#15241b; --ink2:#5a6d61; --line:#dde8de;
+--caramel:#0e9f6e; --caramel-d:#067a54; --accent:#ff7a59;
+--green:#0e9f6e; --red:#e0524d; --pink:#ffb3a0;
+--input:#fbfdfb; --shadow:0 8px 28px rgba(21,60,40,.09);
+--seg:#e6efe8; --seg-on:#0e9f6e; --seg-on-ink:#ffffff;
+--water:#1f9bd1; --water-d:#14749e; --water-bg:#e3f3fb; --water-on:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0e1511; --bg2:#121c15; --card:#1a251e; --card2:#212f26;
+--ink:#eef5ef; --ink2:#a9bcae; --line:#2e4034;
+--caramel:#2fce8f; --caramel-d:#5fe0ab; --accent:#ff9a7d;
+--green:#2fce8f; --red:#ff8a80; --pink:#c98a7a;
+--input:#16201a; --shadow:0 8px 28px rgba(0,0,0,.45);
+--seg:#243329; --seg-on:#0e9f6e; --seg-on-ink:#ffffff;
+--water:#5fc3ec; --water-d:#93d6f5; --water-bg:#16303f; --water-on:#0b2433;
+}
+}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);line-height:1.6}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1080px;padding:16px 16px 72px}
+.tabbar{border:0;border-radius:999px;padding:5px;background:var(--card);
+box-shadow:0 10px 30px rgba(21,60,40,.14)}
+.tab-btn{border-radius:999px;font-weight:800}
+.tab-btn[aria-selected="true"]{background:linear-gradient(135deg,#12b57e,#067a54);color:#fff;
+box-shadow:0 6px 16px rgba(14,159,110,.38)}
+.tab-btn[aria-selected="true"] .tab-num{background:rgba(255,255,255,.25);color:#fff}
+.hero h1{font-weight:900}
+.hero h1 .hl{color:var(--caramel)}
+.hero-img{border-radius:32px}
+.steps li{border:0;box-shadow:0 4px 14px rgba(21,60,40,.07)}
+.card{border:0;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.card h2 .badge{background:linear-gradient(135deg,#12b57e,#067a54)}
+.install-guide{background:linear-gradient(135deg,#e7f7ee,#fff4ec)}
+@media (prefers-color-scheme: dark){.install-guide{background:linear-gradient(135deg,#173527,#33241a)}}
+.field input,.field select{border:1.5px solid var(--line);border-radius:14px;background:var(--input)}
+.field input:focus,.field select:focus{outline:2px solid var(--caramel);border-color:var(--caramel)}
+.btn{border-radius:999px;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#12b57e,#067a54);color:#fff;
+box-shadow:0 8px 20px rgba(14,159,110,.35)}
+.btn.ghost{color:var(--caramel-d);border:1.5px solid var(--caramel);background:transparent}
+.seg{border-radius:999px}
+.seg button{border-radius:999px}
+.bar{height:10px}
+.bar i{background:linear-gradient(90deg,#2fce8f,#0e9f6e)}
+.meal{border:0;border-radius:18px;background:var(--card2)}
+.meal-head .kcal{color:var(--caramel-d)}
+details.guide{border:0;border-radius:18px;background:var(--card2)}
+details.guide summary .gnum{background:var(--caramel);color:#fff}
+@media(max-width:560px){.card{padding:20px 18px;border-radius:22px}.tab-btn{font-size:14px}}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body class="has-error is-empty">
