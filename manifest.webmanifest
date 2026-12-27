@@ -1,5 +1,5 @@
 {
-  "background_color": "#f7efe4",
+  "background_color": "#eef5ee",
   "description": "個人飲食、喝水、條碼掃描與身體指數記錄；資料存在裝置。",
   "display": "standalone",
   "icons": [
@@ -22,5 +22,5 @@
   "scope": "./",
   "short_name": "飲控計劃",
   "start_url": "./index.html",
-  "theme_color": "#8a5a3b"
+  "theme_color": "#2e7d4f"
 }

@@ -1,4 +1,4 @@
-const CACHE = "diet-pwa-v3";
+const CACHE = "diet-pwa-v4";
 const ASSETS = ["./manifest.webmanifest", "./icons/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
