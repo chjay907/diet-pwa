@@ -1072,6 +1072,9 @@ details.guide summary .gnum{background:#2e7d4f;color:#fff}
 <label class="field">飽和脂肪
 <span class="input-wrap"><input id="save-satfat" type="number" inputmode="decimal" min="0" step="any" placeholder="選填"><span class="unit">g</span></span>
 </label>
+<label class="field">反式脂肪
+<span class="input-wrap"><input id="save-transfat" type="number" inputmode="decimal" min="0" step="any" placeholder="選填"><span class="unit">g</span></span>
+</label>
 <label class="field">碳水化合物
 <span class="input-wrap"><input id="save-carb" type="number" inputmode="decimal" min="0" step="any" placeholder="選填"><span class="unit">g</span></span>
 </label>
@@ -2935,6 +2938,7 @@ kcal: Math.round(kcal * 10) / 10,
 protein: offNum(n, "proteins_100g"),
 fat: offNum(n, "fat_100g"),
 satFat: offNum(n, "saturated-fat_100g"),
+transFat: offNum(n, "trans-fat_100g"),
 carb: offNum(n, "carbohydrates_100g"),
 sugar: offNum(n, "sugars_100g"),
 fiber: offNum(n, "fiber_100g"),
@@ -2975,6 +2979,7 @@ var NUTRI_ROWS = [
 { key:"protein", label:"蛋白質", unit:"g", target:function(p){ return p ? p.protein : null; } },
 { key:"fat", label:"脂肪", unit:"g", target:function(p){ return p ? p.fat : null; } },
 { key:"satFat", label:"其中飽和脂肪", unit:"g", target:function(){ return null; } },
+{ key:"transFat", label:"其中反式脂肪", unit:"g", target:function(){ return null; } },
 { key:"carb", label:"碳水化合物", unit:"g", target:function(p){ return p ? p.carb : null; } },
 { key:"sugar", label:"糖", unit:"g", target:function(p){ return p ? p.sugar : null; } },
 { key:"fiber", label:"膳食纖維", unit:"g", target:function(p){ return p ? p.fiber : null; } },
@@ -3919,6 +3924,7 @@ setSaveField("save-kcal", p.per100.kcal);
 setSaveField("save-protein", p.per100.protein);
 setSaveField("save-fat", p.per100.fat);
 setSaveField("save-satfat", p.per100.satFat);
+setSaveField("save-transfat", p.per100.transFat);
 setSaveField("save-carb", p.per100.carb);
 setSaveField("save-sugar", p.per100.sugar);
 setSaveField("save-fiber", p.per100.fiber);
@@ -3982,6 +3988,7 @@ kcal: Math.round(kcal * f * 10) / 10,
 protein: conv("save-protein"),
 fat: conv("save-fat"),
 satFat: conv("save-satfat"),
+transFat: conv("save-transfat"),
 carb: conv("save-carb"),
 sugar: conv("save-sugar"),
 fiber: conv("save-fiber"),
@@ -4069,6 +4076,7 @@ basis: basis,
 kcal: findValue(["熱量"]),
 protein: findValue(["蛋白質"]),
 satFat: findValue(["飽和脂肪"]),
+transFat: findValue(["反式脂肪"]),
 fat: findValue(["脂肪"], /飽和|反式/),
 carb: findValue(["碳水化合物", "碳水"]),
 sugar: findValue(["糖"], /碳水/),
@@ -4105,6 +4113,7 @@ fill("save-kcal", parsed.kcal, "熱量");
 fill("save-protein", parsed.protein, "蛋白質");
 fill("save-fat", parsed.fat, "脂肪");
 fill("save-satfat", parsed.satFat, "飽和脂肪");
+fill("save-transfat", parsed.transFat, "反式脂肪");
 fill("save-carb", parsed.carb, "碳水");
 fill("save-sugar", parsed.sugar, "糖");
 fill("save-fiber", parsed.fiber, "膳食纖維");
