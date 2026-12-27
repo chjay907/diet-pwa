@@ -648,6 +648,7 @@ details.guide summary .gnum{background:#2e7d4f;color:#fff}
 .mascot-heart{color:#3d9a63}
 .mascot-mini{background:linear-gradient(145deg,#e7f4e4,#dcefd8)}
 @media (prefers-color-scheme: dark){.mascot-mini{background:linear-gradient(145deg,#29452f,#213628)}}
+.mascot-hero:active img{animation:mascot-hop .55s ease}
 </style>
 </head>
 <body class="has-error is-empty">
@@ -4320,5 +4321,5 @@ if(btn){
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
-</body>
+<script>document.querySelector('.mascot-hero')?.addEventListener('click',function(){var b=this.querySelector('.mascot-bubble');var msgs=['加油！你做得到！','今天也穩穩前進！','蛋白質吃夠，超棒！','喝口水，休息一下！','離72公斤更近了！'];b.textContent=msgs[Math.floor(Math.random()*msgs.length)];});</script></body>
 </html>
