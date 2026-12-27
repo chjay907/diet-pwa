@@ -649,6 +649,8 @@ details.guide summary .gnum{background:#2e7d4f;color:#fff}
 .mascot-mini{background:linear-gradient(145deg,#e7f4e4,#dcefd8)}
 @media (prefers-color-scheme: dark){.mascot-mini{background:linear-gradient(145deg,#29452f,#213628)}}
 .mascot-hero:active img{animation:mascot-hop .55s ease}
+@keyframes cat-click{0%{transform:scale(1) rotate(0)}25%{transform:scale(1.06) translateY(-18px) rotate(-3deg)}50%{transform:scale(.97) translateY(2px) rotate(3deg)}75%{transform:scale(1.03) translateY(-8px) rotate(-1deg)}100%{transform:scale(1) rotate(0)}}
+.mascot-hero img.cat-anim{animation:cat-click .7s ease}
 </style>
 </head>
 <body class="has-error is-empty">
@@ -4321,5 +4323,5 @@ if(btn){
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
-<script>document.querySelector('.mascot-hero')?.addEventListener('click',function(){var b=this.querySelector('.mascot-bubble');var msgs=['加油！你做得到！','今天也穩穩前進！','蛋白質吃夠，超棒！','喝口水，休息一下！','離72公斤更近了！'];b.textContent=msgs[Math.floor(Math.random()*msgs.length)];});</script></body>
+<script>document.querySelector('.mascot-hero')?.addEventListener('click',function(){var b=this.querySelector('.mascot-bubble');var msgs=['加油！你做得到！','今天也穩穩前進！','蛋白質吃夠，超棒！','喝口水，休息一下！','離72公斤更近了！'];b.textContent=msgs[Math.floor(Math.random()*msgs.length)];var im=this.querySelector('img');im.classList.remove('cat-anim');void im.offsetWidth;im.classList.add('cat-anim');});</script></body>
 </html>
